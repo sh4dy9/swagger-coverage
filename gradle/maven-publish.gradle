@@ -56,5 +56,6 @@ publishing {
 }
 
 signing {
+    required { !gradle.taskGraph.hasTask("publishToMavenLocal") && !gradle.taskGraph.allTasks.any { it.name.contains("MavenLocal") } }
     sign publishing.publications
 }

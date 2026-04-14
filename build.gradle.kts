@@ -8,7 +8,7 @@ buildscript {
 
 plugins {
     java
-    id("io.spring.dependency-management") version "1.0.11.RELEASE"
+    id("io.spring.dependency-management") version "1.1.6"
 }
 
 group = "com.github.viclovsky"
@@ -18,7 +18,7 @@ val root = rootProject.projectDir
 val gradleScriptDir by extra("$root/gradle")
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_21
 }
 
 configure(subprojects) {
@@ -31,7 +31,7 @@ configure(subprojects) {
 
     configure<DependencyManagementExtension> {
         imports {
-            mavenBom("com.fasterxml.jackson:jackson-bom:2.9.8")
+            mavenBom("com.fasterxml.jackson:jackson-bom:2.17.2")
         }
         dependencies {
             dependency("org.freemarker:freemarker:2.3.31")
@@ -43,8 +43,8 @@ configure(subprojects) {
             dependency("io.swagger.core.v3:swagger-models:2.2.0")
             dependency("io.swagger.parser.v3:swagger-parser:2.0.32")
 
-            dependency("org.slf4j:slf4j-api:1.7.32")
-            dependency("ch.qos.logback:logback-classic:1.2.10")
+            dependency("org.slf4j:slf4j-api:2.0.13")
+            dependency("ch.qos.logback:logback-classic:1.5.6")
 
             dependency("com.beust:jcommander:1.81")
             dependency("junit:junit:4.13.2")
@@ -52,18 +52,18 @@ configure(subprojects) {
             dependency("com.jayway.jsonpath:json-path-assert:2.7.0")
             dependency("io.rest-assured:rest-assured:4.4.0")
             dependency("com.github.tomakehurst:wiremock:2.27.2")
-            dependency("com.fasterxml.jackson.core:jackson-core:2.12.3")
-            dependency("com.fasterxml.jackson.core:jackson-databind:2.12.3")
-            dependency("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.12.3")
-            dependency("com.fasterxml.jackson.core:jackson-annotations:2.12.3")
+            dependency("com.fasterxml.jackson.core:jackson-core:2.17.2")
+            dependency("com.fasterxml.jackson.core:jackson-databind:2.17.2")
+            dependency("com.fasterxml.jackson.dataformat:jackson-dataformat-yaml:2.17.2")
+            dependency("com.fasterxml.jackson.core:jackson-annotations:2.17.2")
             dependency("org.springframework:spring-web:5.3.7")
-            dependency("com.intuit.karate:karate-core:1.2.0.RC1")
+            dependency("io.karatelabs:karate-core:2.0.0")
         }
     }
 
     java {
-        sourceCompatibility = JavaVersion.VERSION_1_8
-        targetCompatibility = JavaVersion.VERSION_1_8
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
     val sourceJar by tasks.creating(Jar::class) {
